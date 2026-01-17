@@ -56,10 +56,10 @@ export const UnifiedPOS: React.FC<UnifiedPOSProps> = ({
     };
 
     return (
-        <div className="flex flex-col xl:flex-row gap-6 h-[calc(100vh-180px)] animate-in fade-in duration-500 overflow-hidden">
+        <div className="flex flex-col xl:flex-row gap-6 h-auto min-h-screen xl:h-[calc(100vh-180px)] animate-in fade-in duration-500 overflow-hidden lg:overflow-visible xl:overflow-hidden pb-20 xl:pb-0">
             {/* Left Section: Inventory Catalog */}
-            <div className="flex-1 flex flex-col bg-white dark:bg-surface-dark rounded-[40px] border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden">
-                <div className="p-6 border-b border-slate-100 dark:border-slate-800 space-y-4">
+            <div className="flex-1 min-h-[500px] flex flex-col bg-white dark:bg-surface-dark rounded-[32px] md:rounded-[40px] border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden">
+                <div className="p-4 md:p-6 border-b border-slate-100 dark:border-slate-800 space-y-4">
                     <div className="flex items-center justify-between">
                         <h3 className="text-xl font-black flex items-center gap-2">
                             <span className="material-symbols-outlined text-primary">inventory_2</span>

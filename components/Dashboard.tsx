@@ -38,8 +38,8 @@ export const Dashboard: React.FC<DashboardProps> = ({ onNavigate }) => {
     const lowStockCount = inventory.filter(p => p.stock <= p.minStock).length;
 
     return (
-        <div className="space-y-8 animate-in fade-in duration-500">
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div className="space-y-6 md:space-y-8 animate-in fade-in duration-500">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6">
                 <StatCard icon="paid" label="Ventas Hoy" value={`S/.${todaySalesTotal.toFixed(2)}`} color="green" />
                 <StatCard icon="inventory_2" label="Valor Inventario" value={`S/.${totalInventoryValue.toLocaleString()}`} color="blue" />
                 <StatCard icon="warning" label="Stock Crítico" value={lowStockCount} color={lowStockCount > 0 ? "red" : "blue"} />
@@ -47,7 +47,7 @@ export const Dashboard: React.FC<DashboardProps> = ({ onNavigate }) => {
             </div>
 
             {/* Quick Actions */}
-            <div className="flex flex-wrap gap-4">
+            <div className="flex flex-col sm:flex-row flex-wrap gap-4">
                 <QuickAction icon="add_box" label="Nuevo Producto" onClick={() => onNavigate(ViewState.ADD_PRODUCT)} color="bg-primary" />
                 <QuickAction icon="point_of_sale" label="Venta Rápida" onClick={() => onNavigate(ViewState.CART)} color="bg-green-600" />
                 <QuickAction icon="description" label="Ver Reportes" onClick={() => onNavigate(ViewState.REPORTS)} color="bg-slate-800" />

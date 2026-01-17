@@ -162,58 +162,58 @@ export const AddProductView: React.FC = () => {
             </div>
 
             {mode === 'MANUAL' ? (
-                <div className="bg-white dark:bg-surface-dark p-8 rounded-[40px] border border-slate-200 dark:border-slate-800 shadow-2xl overflow-hidden">
-                    <div className="overflow-x-auto">
-                        <table className="w-full text-left border-separate border-spacing-y-4">
+                <div className="bg-white dark:bg-surface-dark p-4 md:p-8 rounded-[32px] md:rounded-[40px] border border-slate-200 dark:border-slate-800 shadow-2xl overflow-hidden">
+                    <div className="overflow-x-auto -mx-4 md:mx-0 px-4 md:px-0">
+                        <table className="w-full text-left border-separate border-spacing-y-2 md:border-spacing-y-4 min-w-[800px] lg:min-w-full">
                             <thead>
                                 <tr className="text-[10px] uppercase text-slate-400 font-black tracking-[0.2em]">
-                                    <th className="px-4 pb-2">Producto</th>
-                                    <th className="px-4 pb-2">Categoría</th>
-                                    <th className="px-4 pb-2 w-24 text-center">Cant.</th>
-                                    <th className="px-4 pb-2 w-32 text-center">P. Compra</th>
-                                    <th className="px-4 pb-2 w-32 text-center">P. Venta</th>
-                                    <th className="px-4 pb-2 w-16"></th>
+                                    <th className="px-4 pb-2 w-[35%]">Producto</th>
+                                    <th className="px-4 pb-2 w-[20%]">Categoría</th>
+                                    <th className="px-4 pb-2 w-[10%] text-center">Cant.</th>
+                                    <th className="px-4 pb-2 w-[15%] text-center">P. Compra</th>
+                                    <th className="px-4 pb-2 w-[15%] text-center">P. Venta</th>
+                                    <th className="px-4 pb-2 w-[5%]"></th>
                                 </tr>
                             </thead>
                             <tbody>
                                 {manualProducts.map((p, idx) => (
                                     <tr key={idx} className="group transition-all">
-                                        <td className="pr-4 py-1">
+                                        <td className="pr-2 md:pr-4 py-1">
                                             <input
-                                                className="w-full h-14 bg-slate-50 dark:bg-slate-800/50 rounded-full px-6 font-bold text-sm border-2 border-transparent focus:border-primary/30 focus:bg-white outline-none transition-all"
+                                                className="w-full h-12 md:h-14 bg-slate-50 dark:bg-slate-800/50 rounded-2xl md:rounded-full px-4 md:px-6 font-bold text-sm border-2 border-transparent focus:border-primary/30 focus:bg-white outline-none transition-all"
                                                 placeholder="Ej: Amortiguador..."
                                                 value={p.name}
                                                 onChange={e => updateManualProduct(idx, 'name', e.target.value)}
                                             />
                                         </td>
-                                        <td className="pr-4 py-1">
+                                        <td className="pr-2 md:pr-4 py-1">
                                             <input
-                                                className="w-full h-14 bg-slate-50 dark:bg-slate-800/50 rounded-full px-6 font-bold text-sm border-2 border-transparent focus:border-primary/30 focus:bg-white outline-none transition-all"
+                                                className="w-full h-12 md:h-14 bg-slate-50 dark:bg-slate-800/50 rounded-2xl md:rounded-full px-4 md:px-6 font-bold text-sm border-2 border-transparent focus:border-primary/30 focus:bg-white outline-none transition-all"
                                                 placeholder="Categoría"
                                                 value={p.category}
                                                 onChange={e => updateManualProduct(idx, 'category', e.target.value)}
                                             />
                                         </td>
-                                        <td className="pr-4 py-1">
+                                        <td className="pr-2 md:pr-4 py-1">
                                             <input
                                                 type="number"
-                                                className="w-full h-14 bg-slate-50 dark:bg-slate-800/50 rounded-full px-4 text-center font-black text-sm border-2 border-transparent focus:border-primary/30 focus:bg-white outline-none transition-all"
+                                                className="w-full h-12 md:h-14 bg-slate-50 dark:bg-slate-800/50 rounded-2xl md:rounded-full px-2 text-center font-black text-sm border-2 border-transparent focus:border-primary/30 focus:bg-white outline-none transition-all"
                                                 value={p.stock}
                                                 onChange={e => updateManualProduct(idx, 'stock', Number(e.target.value))}
                                             />
                                         </td>
-                                        <td className="pr-4 py-1">
+                                        <td className="pr-2 md:pr-4 py-1">
                                             <input
                                                 type="number"
-                                                className="w-full h-14 bg-slate-50 dark:bg-slate-800/50 rounded-full px-4 text-center font-black text-sm border-2 border-transparent focus:border-primary/30 focus:bg-white outline-none transition-all"
+                                                className="w-full h-12 md:h-14 bg-slate-50 dark:bg-slate-800/50 rounded-2xl md:rounded-full px-2 text-center font-black text-sm border-2 border-transparent focus:border-primary/30 focus:bg-white outline-none transition-all"
                                                 value={p.entryPrice}
                                                 onChange={e => updateManualProduct(idx, 'entryPrice', Number(e.target.value))}
                                             />
                                         </td>
-                                        <td className="pr-4 py-1">
+                                        <td className="pr-2 md:pr-4 py-1">
                                             <input
                                                 type="number"
-                                                className="w-full h-14 bg-slate-50 dark:bg-slate-800/50 rounded-full px-4 text-center font-black text-sm text-primary border-2 border-transparent focus:border-primary/30 focus:bg-white outline-none transition-all"
+                                                className="w-full h-12 md:h-14 bg-slate-50 dark:bg-slate-800/50 rounded-2xl md:rounded-full px-2 text-center font-black text-sm text-primary border-2 border-transparent focus:border-primary/30 focus:bg-white outline-none transition-all"
                                                 value={p.exitPrice}
                                                 onChange={e => updateManualProduct(idx, 'exitPrice', Number(e.target.value))}
                                             />
@@ -221,7 +221,7 @@ export const AddProductView: React.FC = () => {
                                         <td className="py-1">
                                             <button
                                                 onClick={() => removeManualRow(idx)}
-                                                className="size-12 rounded-full bg-red-50 text-red-400 hover:bg-red-500 hover:text-white transition-all flex items-center justify-center group-hover:opacity-100 md:opacity-0"
+                                                className="size-10 md:size-12 rounded-full bg-red-50 text-red-400 hover:bg-red-500 hover:text-white transition-all flex items-center justify-center opacity-100 lg:opacity-0 lg:group-hover:opacity-100"
                                             >
                                                 <span className="material-symbols-outlined text-xl">delete</span>
                                             </button>
@@ -231,9 +231,10 @@ export const AddProductView: React.FC = () => {
                             </tbody>
                         </table>
                     </div>
-                    <div className="mt-10 flex justify-end gap-4 border-t border-slate-100 dark:border-slate-800 pt-8">
-                        <button onClick={handleBulkManualSave} className="px-10 h-16 bg-green-600 text-white rounded-[24px] font-black text-lg shadow-xl shadow-green-600/20 active:scale-95 transition-all flex items-center gap-3">
-                            <span className="material-symbols-outlined">check_circle</span> Confirmar y Guardar Todo
+                    <div className="mt-6 md:mt-10 flex flex-col md:flex-row justify-end gap-4 border-t border-slate-100 dark:border-slate-800 pt-6 md:pt-8 text-center md:text-left">
+                        <p className="text-slate-400 text-[10px] font-bold md:pt-6">Se guardarán {manualProducts.filter(p => p.name).length} productos</p>
+                        <button onClick={handleBulkManualSave} className="w-full md:w-auto px-10 h-14 md:h-16 bg-green-600 text-white rounded-2xl md:rounded-[24px] font-black text-lg shadow-xl shadow-green-600/20 active:scale-95 transition-all flex items-center justify-center gap-3">
+                            <span className="material-symbols-outlined">check_circle</span> Confirmar Registro
                         </button>
                     </div>
                 </div>
