@@ -1,0 +1,9 @@
+
+{
+  "name": "Inventario Fácil - Stocky AI",
+  "description": "Un sistema avanzado de gestión de inventario con asistente de IA por voz para controlar stock, ventas y reportes de forma intuitiva.",
+  "requestFramePermissions": [
+    "microphone",
+    "camera"
+  ]
+}
